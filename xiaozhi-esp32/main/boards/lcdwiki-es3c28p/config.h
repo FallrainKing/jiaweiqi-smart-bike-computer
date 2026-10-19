@@ -1,0 +1,62 @@
+#ifndef _BOARD_CONFIG_H_
+#define _BOARD_CONFIG_H_
+
+#include <driver/gpio.h>
+
+#define AUDIO_INPUT_SAMPLE_RATE  24000
+#define AUDIO_OUTPUT_SAMPLE_RATE 24000
+
+// 音频 I2S（ES8311）
+#define AUDIO_I2S_GPIO_MCLK      GPIO_NUM_4  // MCLK
+#define AUDIO_I2S_GPIO_BCLK      GPIO_NUM_5  // BCLK
+#define AUDIO_I2S_GPIO_DIN       GPIO_NUM_6  // DIN
+#define AUDIO_I2S_GPIO_WS        GPIO_NUM_7  // LRCK
+#define AUDIO_I2S_GPIO_DOUT      GPIO_NUM_8  // DOUT
+#define AUDIO_CODEC_PA_PIN       GPIO_NUM_1  // 功放使能，低电平使能
+
+// 音频/触摸共享 I2C 总线
+#define AUDIO_CODEC_I2C_NUM      I2C_NUM_0
+#define AUDIO_CODEC_I2C_SCL_PIN  GPIO_NUM_15
+#define AUDIO_CODEC_I2C_SDA_PIN  GPIO_NUM_16
+#define AUDIO_CODEC_ES8311_ADDR  ES8311_CODEC_DEFAULT_ADDR
+
+// BOOT 按键与 WS2812 RGB 灯
+#define BOOT_BUTTON_GPIO GPIO_NUM_0
+#define BUILTIN_LED_GPIO GPIO_NUM_42
+
+// 屏幕（ILI9341，2.8" IPS 240x320，SPI）
+#define DISPLAY_BACKLIGHT_PIN GPIO_NUM_45
+
+#define DISPLAY_RST_PIN       GPIO_NUM_NC  // 与 ESP32 复位共用（EN）
+#define DISPLAY_SCK_PIN       GPIO_NUM_12
+#define DISPLAY_DC_PIN        GPIO_NUM_46
+#define DISPLAY_CS_PIN        GPIO_NUM_10
+#define DISPLAY_MOSI_PIN      GPIO_NUM_11
+#define DISPLAY_MIS0_PIN      GPIO_NUM_13
+#define DISPLAY_SPI_SCLK_HZ   (20 * 1000 * 1000)
+
+#define LCD_SPI_HOST          SPI3_HOST
+
+#define LCD_TYPE_ILI9341_SERIAL
+#define DISPLAY_WIDTH         240
+#define DISPLAY_HEIGHT        320
+#define DISPLAY_MIRROR_X      true   // 整机换向安装：内容相对正向旋转 180°
+#define DISPLAY_MIRROR_Y      false
+#define DISPLAY_SWAP_XY       false
+#define DISPLAY_INVERT_COLOR  true
+#define DISPLAY_RGB_ORDER     LCD_RGB_ELEMENT_ORDER_BGR
+#define DISPLAY_OFFSET_X      0
+#define DISPLAY_OFFSET_Y      0
+#define DISPLAY_BACKLIGHT_OUTPUT_INVERT false
+#define DISPLAY_SPI_MODE      0
+
+// 电容触摸 FT6336G（I2C 地址 0x38，与 ES8311 共享总线）
+#define TOUCH_I2C_SDA_PIN     GPIO_NUM_16
+#define TOUCH_I2C_SCL_PIN     GPIO_NUM_15
+#define TOUCH_RST_PIN         GPIO_NUM_18
+#define TOUCH_INT_PIN         GPIO_NUM_17
+
+// 电池电压检测（板载 200K/200K 分压，读数为实际电压一半）
+#define BATTERY_ADC_GPIO      GPIO_NUM_9
+
+#endif  // _BOARD_CONFIG_H_

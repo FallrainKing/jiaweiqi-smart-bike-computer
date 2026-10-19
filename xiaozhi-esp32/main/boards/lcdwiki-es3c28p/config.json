@@ -1,0 +1,16 @@
+{
+    "type": "lcdwiki-es3c28p",
+    "target": "esp32s3",
+    "builds": [
+        {
+            "name": "lcdwiki-es3c28p",
+            "sdkconfig_append": [
+                "CONFIG_ESP_CONSOLE_UART_DEFAULT=n",
+                "CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y",
+                "CONFIG_LV_FONT_MONTSERRAT_32=y",
+                "CONFIG_LV_FONT_MONTSERRAT_48=y",
+                "CONFIG_LV_USE_FONT_COMPRESSED=y"
+            ]
+        }
+    ]
+}
