@@ -5,6 +5,7 @@
 #include <driver/gpio.h>
 #include <driver/sdmmc_host.h>
 #include <esp_log.h>
+#include <esp_timer.h>
 #include <esp_vfs_fat.h>
 #include <sdmmc_cmd.h>
 
@@ -23,9 +24,23 @@ SdLogger& SdLogger::GetInstance() {
     return instance;
 }
 
+bool SdLogger::Available() const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return mounted_;
+}
+
+int SdLogger::Points() const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return points_;
+}
+
 bool SdLogger::Mount() {
     if (mounted_) {
         return true;
+    }
+    const int64_t now_us = esp_timer_get_time();
+    if (now_us < next_mount_retry_us_) {
+        return false;
     }
 
     sdmmc_slot_config_t slot = SDMMC_SLOT_CONFIG_DEFAULT();
@@ -53,6 +68,9 @@ bool SdLogger::Mount() {
     sdmmc_card_t* card = nullptr;
     esp_err_t err = esp_vfs_fat_sdmmc_mount("/sdcard", &host, &slot, &mount_cfg, &card);
     if (err != ESP_OK) {
+        // Retry periodically so a card inserted later starts working without
+        // hammering the SDMMC driver on every 3-second GPS message.
+        next_mount_retry_us_ = now_us + 60LL * 1000 * 1000;
         ESP_LOGW(TAG, "SD mount failed (%s) - ride logging disabled", esp_err_to_name(err));
         return false;
     }
@@ -63,6 +81,7 @@ bool SdLogger::Mount() {
 }
 
 void SdLogger::LogPoint(double lat, double lon, float alt, float speed_kmh, int ride_sec) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (!Mount() || file_ == nullptr) {
         if (mounted_ && file_ == nullptr) {
             // Find the next free ride file index.
@@ -98,6 +117,7 @@ void SdLogger::LogPoint(double lat, double lon, float alt, float speed_kmh, int 
 }
 
 void SdLogger::CloseRide() {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (file_ != nullptr) {
         fclose(file_);
         file_ = nullptr;

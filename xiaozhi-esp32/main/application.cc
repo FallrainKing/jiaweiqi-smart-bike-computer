@@ -908,13 +908,20 @@ void Application::HandleStopListeningEvent() {
 }
 
 void Application::HandleWakeWordDetectedEvent() {
-    if (!protocol_) {
-        return;
-    }
-
     auto state = GetDeviceState();
     auto wake_word = audio_service_.GetLastWakeWord();
     ESP_LOGI(TAG, "Wake word detected: %s (state: %d)", wake_word.c_str(), (int)state);
+
+    // Let the board shell wake the backlight and bring the chat screen to the
+    // front even when the bike/pet screen is currently active. This runs in
+    // the main task; the shell schedules its LVGL work as needed.
+    if (wake_word_detected_handler_) {
+        wake_word_detected_handler_();
+    }
+
+    if (!protocol_) {
+        return;
+    }
 
     if (state == kDeviceStateIdle) {
         BeginWakeWordInvoke(wake_word);

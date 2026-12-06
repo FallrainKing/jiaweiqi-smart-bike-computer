@@ -110,6 +110,11 @@ public:
 
     void Reboot();
     void WakeWordInvoke(const std::string& wake_word);
+    // Optional UI hook fired in the main task when a wake word is detected.
+    // Board shells use this to wake the display and show the chat screen.
+    void SetWakeWordDetectedHandler(std::function<void()> handler) {
+        wake_word_detected_handler_ = std::move(handler);
+    }
     bool UpgradeFirmware(const std::string& url, const std::string& version = "");
     bool CanEnterSleepMode();
     void SendMcpMessage(const std::string& payload);
@@ -147,6 +152,7 @@ private:
     std::unique_ptr<Ota> ota_;
 
     std::function<void(const std::string&)> mcp_broadcast_callback_;
+    std::function<void()> wake_word_detected_handler_;
 
     bool has_server_time_ = false;
     bool startup_completed_ = false;

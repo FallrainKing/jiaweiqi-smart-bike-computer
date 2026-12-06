@@ -48,10 +48,10 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:padding="10dp"
+            android:padding="9dp"
             android:text="连接"
             android:textColor="#4C8DFF"
-            android:textSize="15sp"
+            android:textSize="13sp"
             android:textStyle="bold" />
 
         <TextView
@@ -60,10 +60,32 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:padding="10dp"
+            android:padding="9dp"
             android:text="骑行"
             android:textColor="#9AA7B8"
-            android:textSize="15sp" />
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tabNav"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:padding="9dp"
+            android:text="导航"
+            android:textColor="#9AA7B8"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tabPet"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:padding="9dp"
+            android:text="宠物"
+            android:textColor="#9AA7B8"
+            android:textSize="13sp" />
 
         <TextView
             android:id="@+id/tabHistory"
@@ -71,10 +93,10 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:padding="10dp"
+            android:padding="9dp"
             android:text="记录"
             android:textColor="#9AA7B8"
-            android:textSize="15sp" />
+            android:textSize="13sp" />
     </LinearLayout>
 
     <View
@@ -107,13 +129,13 @@
                     android:padding="16dp"
                     android:text="MQTT 未连接\n码表模式：未知"
                     android:textColor="#F2F5FA"
-                    android:textSize="15sp" />
+                    android:textSize="14sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="码表主题（进码表模式查看）"
+                    android:text="码表主题（可留空，连接后自动发现）"
                     android:textColor="#9AA7B8"
                     android:textSize="13sp" />
 
@@ -125,6 +147,22 @@
                     android:textColor="#F2F5FA"
                     android:textColorHint="#5A6472"
                     android:textSize="13sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="连接后自动发现码表；App 每秒推送 GPS 速度/里程，并定时推送实时天气。"
+                    android:textColor="#9AA7B8"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="如果码表断网且手机搜不到 Xiaozhi 热点：在码表主页点“Wi-Fi 断网·配网”，或到设置页点“打开 Wi-Fi 配网热点”。"
+                    android:textColor="#F5B94A"
+                    android:textSize="12sp" />
 
                 <Button
                     android:id="@+id/connectBtn"
@@ -142,13 +180,61 @@
                     android:textColor="#9AA7B8"
                     android:textSize="13sp" />
 
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="码表模式切换（码表触摸屏也可直接操作）："
+                    android:textColor="#9AA7B8"
+                    android:textSize="13sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/modeChatBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="#4C8DFF"
+                        android:text="聊天模式" />
+
+                    <Button
+                        android:id="@+id/modeBikeBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="#34C77B"
+                        android:text="码表模式" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/modeHomeBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:backgroundTint="#6B7A90"
+                    android:text="返回系统主页" />
+
                 <Button
                     android:id="@+id/weatherBtn"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="12dp"
                     android:backgroundTint="#F5B94A"
                     android:text="推送实时天气提醒" />
+
+                <CheckBox
+                    android:id="@+id/autoWeatherCheck"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="骑行中自动推送恶劣天气提醒"
+                    android:textColor="#9AA7B8"
+                    android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/notifyHint"
@@ -175,6 +261,64 @@
                     android:layout_marginTop="4dp"
                     android:backgroundTint="#34C77B"
                     android:text="推送通知" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="20dp"
+                    android:background="#1E2630" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="开放智能体通知接口"
+                    android:textColor="#F2F5FA"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="手机与电脑/服务器需在同一 Wi-Fi。接口收到 POST 后会通过 MQTT 转发到码表。"
+                    android:textColor="#9AA7B8"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/agentStatusText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="#161C26"
+                    android:padding="14dp"
+                    android:text="接口未启动"
+                    android:textColor="#9AA7B8"
+                    android:textSize="12sp" />
+
+                <EditText
+                    android:id="@+id/agentTokenEdit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="接口令牌（可留空自动生成）"
+                    android:textColor="#F2F5FA"
+                    android:textColorHint="#5A6472"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/agentToggleBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:backgroundTint="#4C8DFF"
+                    android:text="启动接收接口" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="示例：curl -X POST &quot;http://手机IP:8765/notify?token=令牌&quot; -H &quot;Content-Type: application/json&quot; -d '{&quot;title&quot;:&quot;CI&quot;,&quot;body&quot;:&quot;构建完成&quot;}'"
+                    android:textColor="#5A6472"
+                    android:textSize="11sp" />
             </LinearLayout>
         </ScrollView>
 
@@ -269,6 +413,93 @@
                     </LinearLayout>
                 </LinearLayout>
 
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="#161C26"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="用时"
+                            android:textColor="#9AA7B8"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/rideTimeText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="00:00"
+                            android:textColor="#F2F5FA"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="8dp"
+                        android:layout_weight="1"
+                        android:background="#161C26"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="均速"
+                            android:textColor="#9AA7B8"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/rideAvgText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0.0"
+                            android:textColor="#4C8DFF"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="8dp"
+                        android:layout_weight="1"
+                        android:background="#161C26"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="最高"
+                            android:textColor="#9AA7B8"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/rideMaxText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0.0"
+                            android:textColor="#F5B94A"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+
                 <TextView
                     android:id="@+id/rideGpsText"
                     android:layout_width="match_parent"
@@ -291,13 +522,234 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:text="录制中屏幕保持常亮，数据每 3 秒推送到码表。把手机放兜里，看码表就好。"
+                    android:text="录制中屏幕保持常亮，数据每 3 秒推送到码表。低于 3 km/h 自动暂停计时，和码表逻辑一致。"
                     android:textColor="#5A6472"
                     android:textSize="12sp" />
             </LinearLayout>
         </ScrollView>
 
-        <!-- Tab 3: 记录 -->
+        <!-- Tab 3: 导航 -->
+        <ScrollView
+            android:id="@+id/pageNav"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="骑行导航"
+                    android:textColor="#F2F5FA"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/navStatusText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="使用 OSM/OSRM 计算自行车路线，并把转向指令实时推送到码表。"
+                    android:textColor="#9AA7B8"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="目的地纬度"
+                    android:textColor="#9AA7B8"
+                    android:textSize="12sp" />
+
+                <EditText
+                    android:id="@+id/destLatEdit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="例如 31.2304"
+                    android:inputType="numberDecimal|numberSigned"
+                    android:textColor="#F2F5FA"
+                    android:textColorHint="#5A6472"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="目的地经度"
+                    android:textColor="#9AA7B8"
+                    android:textSize="12sp" />
+
+                <EditText
+                    android:id="@+id/destLonEdit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="例如 121.4737"
+                    android:inputType="numberDecimal|numberSigned"
+                    android:textColor="#F2F5FA"
+                    android:textColorHint="#5A6472"
+                    android:textSize="14sp" />
+
+                <Button
+                    android:id="@+id/searchPlaceBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:backgroundTint="#F5B94A"
+                    android:text="搜索最近咖啡店/避雨点并导航" />
+
+                <Button
+                    android:id="@+id/startNavBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:backgroundTint="#4C8DFF"
+                    android:text="开始导航到以上坐标" />
+
+                <Button
+                    android:id="@+id/stopNavBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:backgroundTint="#2A3140"
+                    android:text="停止导航" />
+
+                <TextView
+                    android:id="@+id/navPlaceText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="尚未选择目的地"
+                    android:textColor="#9AA7B8"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/navInstructionText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:text="--"
+                    android:textColor="#F5B94A"
+                    android:textSize="34sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/navRemainText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="剩余 --"
+                    android:textColor="#F2F5FA"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Tab 4: 宠物 -->
+        <ScrollView
+            android:id="@+id/pagePet"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/petEmojiText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="🫧"
+                    android:textSize="72sp" />
+
+                <TextView
+                    android:id="@+id/petLevelText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Lv.1"
+                    android:textColor="#4C8DFF"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/petStageText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="幼年期 · 苗苗"
+                    android:textColor="#F2F5FA"
+                    android:textSize="17sp" />
+
+                <TextView
+                    android:id="@+id/petMoodText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="心情 70%"
+                    android:textColor="#9AA7B8"
+                    android:textSize="13sp" />
+
+                <ProgressBar
+                    android:id="@+id/petMoodBar"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="10dp"
+                    android:layout_marginTop="4dp"
+                    android:max="100"
+                    android:progress="70"
+                    android:progressTint="#34C77B" />
+
+                <TextView
+                    android:id="@+id/petDistText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="今日 +0.0 km · 累计 0.0 km"
+                    android:textColor="#F2F5FA"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/feedPetBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="#4C8DFF"
+                        android:text="喂食 +10" />
+
+                    <Button
+                        android:id="@+id/playPetBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_marginLeft="8dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="#34C77B"
+                        android:text="玩耍 +5" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="宠物等级按累计里程成长：每 10 km 升 1 级，Lv.3 / Lv.6 进化。喂食和玩耍会通过 MQTT 同步到码表上的宠物。"
+                    android:textColor="#5A6472"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Tab 5: 记录 -->
         <ScrollView
             android:id="@+id/pageHistory"
             android:layout_width="match_parent"

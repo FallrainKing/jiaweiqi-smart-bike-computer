@@ -45,7 +45,14 @@ object RideStore {
         }
     }
 
-    fun saveRide(base: File, points: List<Location>, startTs: Long, maxKmh: Double): Summary? {
+    fun saveRide(
+        base: File,
+        points: List<Location>,
+        startTs: Long,
+        maxKmh: Double,
+        distanceOverrideM: Double? = null,
+        durationOverrideS: Long? = null
+    ): Summary? {
         if (points.isEmpty()) return null
         val dir = ridesDir(base)
         var distanceM = 0.0
@@ -53,7 +60,8 @@ object RideStore {
             val d = points[i - 1].distanceTo(points[i]).toDouble()
             if (d < 100.0) distanceM += d
         }
-        val durationS = (points.last().time - points.first().time) / 1000
+        if (distanceOverrideM != null) distanceM = distanceOverrideM
+        val durationS = durationOverrideS ?: ((points.last().time - points.first().time) / 1000)
         val avgKmh = if (durationS > 0) distanceM / 1000.0 / (durationS / 3600.0) else 0.0
         val id = "ride_$startTs"
 

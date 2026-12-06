@@ -24,6 +24,7 @@
 #include "bike_ui.h"
 #include "bike_mqtt.h"
 #include "sd_logger.h"
+#include "system_ui.h"
 
 #include <esp_mac.h>
 
@@ -72,33 +73,24 @@ private:
 
     void InitializeButtons() {
         boot_button_.OnClick([this]() {
+            auto& system_ui = SystemUi::GetInstance();
+            system_ui.WakeScreen();
             auto& bike_ui = BikeUi::GetInstance();
             if (bike_ui.IsActive()) {
                 bike_ui.OnButtonShort();
-                return;
+            } else {
+                system_ui.ShowHome();
             }
-            auto& app = Application::GetInstance();
-            if (app.GetDeviceState() == kDeviceStateStarting) {
-                EnterWifiConfigMode();
-                return;
-            }
-            app.ToggleChatState();
         });
-        // Long press toggles between the bike computer UI and the xiaozhi UI.
+        // BOOT remains a wake/backup key. Normal mode switching is on screen.
         boot_button_.OnLongPress([this]() {
+            auto& system_ui = SystemUi::GetInstance();
+            system_ui.WakeScreen();
             auto& bike_ui = BikeUi::GetInstance();
             if (bike_ui.IsActive()) {
-                SdLogger::GetInstance().CloseRide();
-                BikeMqtt::GetInstance().Stop();
-                bike_ui.Exit();
+                system_ui.ShowChat();
             } else {
-                uint8_t mac[6] = {0};
-                esp_read_mac(mac, ESP_MAC_WIFI_STA);
-                char topic[48];
-                snprintf(topic, sizeof(topic), "jiaweiqi/bike/%02x%02x%02x/cmd", mac[3], mac[4],
-                         mac[5]);
-                bike_ui.Enter(display_, adc_battery_monitor_, topic);
-                BikeMqtt::GetInstance().Start(topic);
+                system_ui.ShowBike();
             }
         });
     }
@@ -178,6 +170,11 @@ public:
         InitializeButtons();
         InitializeTools();
         GetBacklight()->SetBrightness(100);
+    }
+
+    virtual void StartNetwork() override {
+        WifiBoard::StartNetwork();
+        SystemUi::GetInstance().Initialize(this, display_, adc_battery_monitor_);
     }
 
     virtual Led* GetLed() override {
